@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velora | فيلورا للعبايات</title>
+  <title>MOH AMEN COLLECTIONS | مجموعة محمد أمين للعبايات العربيه الفاخره</title>
   <style>
     :root {
-      --bg-dark: #140b10;
-      --bg-wine: #2d121d;
-      --gold: #c9a45c;
-      --gold-light: #e7cf98;
-      --card: rgba(255, 250, 246, 0.96);
-      --ink: #22161b;
-      --muted: #6e5d64;
-      --soft: #f5ede9;
+      --bg-light: #fcf9f6;
+      --bg-soft: #f2e8e4;
+      --gold: #b8924a;
+      --gold-soft: #efe3ca;
+      --card: rgba(255, 255, 255, 0.95);
+      --ink: #24191e;
+      --muted: #6f5e65;
+      --soft: #f6efec;
       --accent: #6d2238;
       --ok: #1b7a43;
     }
@@ -23,7 +23,7 @@
     body {
       margin: 0;
       color: var(--ink);
-      background: linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-wine) 48%, #1d0e15 100%);
+      background: linear-gradient(160deg, var(--bg-light) 0%, var(--bg-soft) 55%, #ebe0dc 100%);
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
@@ -35,8 +35,8 @@
       z-index: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      opacity: 0.14;
-      filter: blur(1px) saturate(0.7);
+      opacity: 0.09;
+      filter: blur(2px) saturate(0.55) brightness(1.15);
       pointer-events: none;
     }
     .bg-collage img { width: 100%; height: 100%; object-fit: cover; }
@@ -45,8 +45,8 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      background: radial-gradient(circle at top center, rgba(201,164,92,0.16), transparent 55%),
-                  linear-gradient(180deg, rgba(20,11,16,0.55) 0%, rgba(29,14,21,0.82) 100%);
+      background: radial-gradient(circle at top center, rgba(184,146,74,0.14), transparent 58%),
+                  linear-gradient(180deg, rgba(252,249,246,0.75) 0%, rgba(242,232,228,0.88) 100%);
       pointer-events: none;
     }
 
@@ -54,62 +54,71 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      padding: 40px 18px 28px;
-      border-bottom: 1px solid rgba(201, 164, 92, 0.35);
-      background: linear-gradient(180deg, rgba(20,11,16,0.72), rgba(45,18,29,0.55));
-      backdrop-filter: blur(4px);
+      padding: 44px 18px 34px;
+      border-bottom: 1px solid rgba(184, 146, 74, 0.4);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
     }
     header h1 {
       margin: 0;
-      font-size: 30px;
-      letter-spacing: 3px;
-      color: var(--gold-light);
-      text-shadow: 0 2px 16px rgba(0,0,0,0.45);
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 3.5px;
+      color: var(--accent);
+      direction: ltr;
     }
-    header .tagline { margin-top: 8px; color: #f3e6d8; font-size: 14px; opacity: 0.92; }
-
-    .header-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .gold-pill {
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(201,164,92,0.65);
-      background: rgba(201,164,92,0.14);
-      color: var(--gold-light);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .btn-reviews {
-      width: auto;
-      margin: 0;
-      padding: 6px 18px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: #1c0f14;
-      border: 0;
-      font-size: 12px;
+    header .tagline {
+      margin-top: 10px;
+      color: var(--ink);
+      font-size: 20px;
       font-weight: 800;
-      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar input, .toolbar select {
+      width: auto;
+      min-width: 200px;
+      margin: 0;
+      background: rgba(255,255,255,0.95);
+    }
+    .count-badge {
+      background: var(--gold-soft);
+      border: 1px solid rgba(184,146,74,0.55);
+      color: #4f3812;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1100px;
-      margin: 26px auto 48px;
+      max-width: 1120px;
+      margin: 18px auto 48px;
       padding: 0 16px;
       display: grid;
       gap: 22px;
       grid-template-columns: 1fr;
     }
-    .container.has-cart { grid-template-columns: 1.5fr 1fr; }
+    .container.has-cart { grid-template-columns: 1.55fr 1fr; }
     @media (max-width: 860px) {
       .container, .container.has-cart { grid-template-columns: 1fr; }
+      header h1 { font-size: 26px; letter-spacing: 2px; }
+      header .tagline { font-size: 16px; }
+      .toolbar input, .toolbar select { width: 100%; }
     }
 
     .grid {
@@ -122,8 +131,8 @@
       background: var(--card);
       border-radius: 18px;
       padding: 16px;
-      border: 1px solid rgba(201, 164, 92, 0.35);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(184, 146, 74, 0.35);
+      box-shadow: 0 10px 28px rgba(109, 34, 56, 0.08);
     }
 
     .prod-img {
@@ -131,12 +140,22 @@
       height: 290px;
       object-fit: cover;
       border-radius: 13px;
-      background: #e9dde1;
+      background: var(--soft);
       margin-bottom: 12px;
       display: block;
     }
     .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .price { color: var(--accent); font-weight: 800; font-size: 16px; white-space: nowrap; }
+    .fabric-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: #4f3812;
+      font-size: 11px;
+      font-weight: 700;
+    }
     .pieces {
       background: var(--soft);
       font-size: 12px;
@@ -153,15 +172,16 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid #d7c7cb;
+      border: 1px solid #dfd2d6;
       margin-top: 5px;
       font-size: 14px;
       background: #fff;
+      color: var(--ink);
     }
     button {
       background: linear-gradient(135deg, var(--accent) 0%, #4b1425 100%);
-      color: var(--gold-light);
-      border: 1px solid rgba(201,164,92,0.55);
+      color: #fff;
+      border: 1px solid rgba(184,146,74,0.45);
       font-weight: 700;
       cursor: pointer;
       margin-top: 10px;
@@ -175,14 +195,14 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 0;
-      border-bottom: 1px dashed #dfcfd4;
+      border-bottom: 1px dashed #e3d6da;
       font-size: 13px;
       line-height: 1.5;
     }
     .btn-del {
       width: auto;
       padding: 6px 10px;
-      background: #efe5e8;
+      background: #f2e8eb;
       color: #4a2d35;
       border: 0;
       align-self: center;
@@ -191,8 +211,8 @@
     }
 
     .promo-box {
-      background: linear-gradient(135deg, #fbf5ea, #f5e9dc);
-      border: 1px solid rgba(201,164,92,0.55);
+      background: var(--gold-soft);
+      border: 1px solid rgba(184,146,74,0.55);
       border-radius: 12px;
       padding: 10px;
       margin: 12px 0;
@@ -215,7 +235,7 @@
       margin: 10px 0;
       display: flex;
       justify-content: space-between;
-      border-top: 1px solid #e5d6da;
+      border-top: 1px solid #e6d8dc;
       padding-top: 10px;
       color: var(--accent);
     }
@@ -226,7 +246,7 @@
       margin-top: 14px;
       padding: 12px;
       border-radius: 12px;
-      background: #fcf8f3;
+      background: #fdfaf5;
       border: 1px solid var(--gold);
       font-size: 13px;
       line-height: 1.7;
@@ -247,31 +267,31 @@
     .reviews-wrap {
       position: relative;
       z-index: 1;
-      max-width: 1100px;
-      margin: 0 auto 48px;
+      max-width: 1120px;
+      margin: 0 auto 54px;
       padding: 0 16px;
     }
     .reviews-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
       margin-top: 14px;
     }
     .review-card {
       background: #fff;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid #eadce0;
+      border: 1px solid #e6d8dc;
     }
     .review-card img {
       width: 100%;
-      height: 220px;
+      height: 195px;
       object-fit: cover;
-      background: #efe5e8;
+      background: var(--soft);
       display: block;
     }
-    .review-body { padding: 12px; font-size: 13px; line-height: 1.5; }
-    .stars { color: #d49b27; font-size: 14px; margin-bottom: 4px; }
+    .review-body { padding: 11px; font-size: 12.5px; line-height: 1.5; }
+    .stars { color: #c99222; font-size: 13px; margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -284,15 +304,24 @@
   <div class="bg-overlay" aria-hidden="true"></div>
 
   <header>
-    <h1>VELORA • فيلورا</h1>
-    <div class="tagline">فخامة العباية الهادئة — الأسعار بالدينار الأردني (د.أ)</div>
-    <div class="header-actions">
-      <div class="gold-pill">عرض خاص لطلبات أول مرة • التوصيل خلال يومين</div>
-      <button class="btn-reviews" onclick="document.getElementById('reviewsSection').scrollIntoView({behavior:'smooth'})">
-        آراء وصور الزبائن ★
-      </button>
-    </div>
+    <h1>MOH AMEN COLLECTIONS</h1>
+    <div class="tagline">مجموعة محمد أمين للعبايات العربيه الفاخره</div>
   </header>
+
+  <div class="toolbar">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;">
+      <input id="searchInput" type="search" placeholder="ابحثي عن موديل أو قماش..." oninput="renderProducts()" />
+      <select id="colorFilter" onchange="renderProducts()">
+        <option value="all">كل الألوان</option>
+        <option value="أسود">أسود</option>
+        <option value="كحلي">كحلي</option>
+        <option value="بني">بني</option>
+        <option value="خمري">خمري</option>
+        <option value="باتينجاني">باتينجاني</option>
+      </select>
+    </div>
+    <div class="count-badge" id="productsCount">150 بطاقة</div>
+  </div>
 
   <main class="container" id="mainLayout">
     <section class="grid" id="products"></section>
@@ -306,11 +335,11 @@
           <input type="checkbox" id="firstOrderDiscount" onchange="renderCart(); updateSummaryBox();" />
           هذا أول طلب لي (عرض خاص لأول مرة)
         </label>
-        <div class="promo-tag" id="promoTag">✓ عرض أول طلب (يُؤكد على واتساب دون تغيير السعر الثابت)</div>
+        <div class="promo-tag" id="promoTag">✓ عرض أول طلب (يُؤكد على واتساب)</div>
       </div>
 
       <div class="total"><span>الإجمالي</span><span id="totalPrice">0.00 د.أ</span></div>
-      <div class="note">الأسعار ثابتة كما هي، والتوصيل خلال يومين عمل (الرسوم تُحدد عند التأكيد على واتساب).</div>
+      <div class="note">التوصيل خلال يومين عمل (الرسوم تُحدد عند التأكيد على واتساب).</div>
 
       <hr style="border:0;border-top:1px solid #eadce0;margin:14px 0" />
       <h4 style="margin:0 0 6px;color:var(--accent);">بيانات الطلب</h4>
@@ -327,109 +356,138 @@
   <section class="reviews-wrap" id="reviewsSection">
     <div class="reviews-section">
       <h2>آراء الزبائن وصور من الواقع ★</h2>
-      <div class="note">تجارب حقيقية لعميلات فيلورا — ارفعي صورهن بأسماء review1.jpg و review2.jpg و review3.jpg لتظهر هنا مباشرة.</div>
-      <div class="reviews-grid">
-        <div class="review-card">
-          <img src="review1.jpg" alt="صورة زبونة فيلورا" onerror="this.style.background='#efe5e8'" />
-          <div class="review-body">
-            <div class="stars">★★★★★</div>
-            <strong>أم ليث - إربد</strong>
-            <div>القماش فخم ومرتب على اللبس والطول طلع مضبوط بالزبط، والتوصيل وصل بسرعة.</div>
-          </div>
-        </div>
-        <div class="review-card">
-          <img src="review2.jpg" alt="صورة زبونة فيلورا" onerror="this.style.background='#efe5e8'" />
-          <div class="review-body">
-            <div class="stars">★★★★★</div>
-            <strong>رنيم - عمّان</strong>
-            <div>البيسك الداخلي مع العباية والشال الهدية أحلى بكثير من الصور، أكيد رح أطلب مرة ثانية.</div>
-          </div>
-        </div>
-        <div class="review-card">
-          <img src="review3.jpg" alt="صورة زبونة فيلورا" onerror="this.style.background='#efe5e8'" />
-          <div class="review-body">
-            <div class="stars">★★★★★</div>
-            <strong>دانا - الزرقاء</strong>
-            <div>تعامل راقي وعرض أول مرة كان لطيف جداً، بنصح الكل بفيلورا.</div>
-          </div>
-        </div>
-      </div>
+      <div class="note">ارفعي صور الزبائن بأسماء review1.jpg إلى review20.jpg لتظهر في البطاقات مباشرة.</div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
     </div>
   </section>
 
   <script>
     const WHATSAPP_NUMBER = "962775197289";
-    const FIRST_ORDER_BADGE = "عرض أول طلب (يُؤكد الخصم على واتساب)";
+    const FIRST_ORDER_BADGE = "عرض أول طلب (يُؤكد على واتساب)";
     const DELIVERY_TEXT = "التوصيل خلال يومين عمل";
+    const TOTAL_PRODUCTS = 150;
 
-    const products = [
-      {
-        id: 1,
-        name: "عباية فيلورا كريب ملكي",
-        price: 38.00,
-        img: "abaya1.jpg",
-        pieces: "3 قطع: عباية خارجية + بيسك داخلي + شال هدية",
-        colors: ["أسود", "كحلي", "بني غامق", "خمري"]
-      },
-      {
-        id: 2,
-        name: "عباية كلوش تطريز ناعم",
-        price: 45.00,
-        img: "abaya2.jpg",
-        pieces: "3 قطع: عباية خارجية + بيسك داخلي + شال هدية",
-        colors: ["أسود"]
-      },
-      {
-        id: 3,
-        name: "عباية بشت يومية",
-        price: 32.00,
-        img: "abaya3.jpg",
-        pieces: "3 قطع: عباية خارجية + بيسك داخلي + شال هدية",
-        colors: ["أسود", "باتينجاني"]
-      },
-      {
-        id: 4,
-        name: "عباية نواعم مخمل",
-        price: 42.00,
-        img: "abaya4.jpg",
-        pieces: "3 قطع: عباية خارجية + بيسك داخلي + شال هدية",
-        colors: ["خمري"]
-      }
+    const fabrics = ["كريب ملكي", "مخمل", "باربي", "شامواه", "دانتيل"];
+    const colorPresets = [
+      ["أسود", "كحلي", "بني", "خمري"],
+      ["أسود"],
+      ["أسود", "باتينجاني"],
+      ["خمري"],
+      ["أسود", "كحلي"],
+      ["أسود", "بني"],
+      ["بني", "خمري"],
+      ["أسود", "كحلي", "بني", "خمري", "باتينجاني"]
     ];
 
-    const lengths = ["50", "52", "54", "56", "58", "60", "62"];
+    // يمكنكِ تخصيص أي بطاقة هنا حسب الرقم (1 إلى 150)
+    const customProducts = {
+      1: { name: "عباية كريب ملكي", price: 38.00, fabric: "كريب ملكي", colors: ["أسود", "كحلي", "بني", "خمري"] },
+      2: { name: "عباية كلوش تطريز ناعم", price: 45.00, fabric: "كريب ملكي", colors: ["أسود"] },
+      3: { name: "عباية بشت يومية", price: 32.00, fabric: "باربي", colors: ["أسود", "باتينجاني"] },
+      4: { name: "عباية نواعم مخمل", price: 42.00, fabric: "مخمل", colors: ["خمري"] }
+    };
+
+    const products = Array.from({ length: TOTAL_PRODUCTS }, (_, i) => {
+      const id = i + 1;
+      const custom = customProducts[id] || {};
+      return {
+        id,
+        name: custom.name || `عباية موديل ${id}`,
+        price: custom.price || (34 + (id % 15)),
+        fabric: custom.fabric || fabrics[i % fabrics.length],
+        img: custom.img || `abaya${id}.jpg`,
+        pieces: "3 قطع: عباية خارجية + بيسك داخلي + شال هدية",
+        colors: custom.colors || colorPresets[i % colorPresets.length]
+      };
+    });
+
+    const reviews = [
+      { name: "أم ليث - إربد", text: "القماش فخم ومرتب على اللبس والوزن طلع مضبوط جداً." },
+      { name: "رنيم - عمّان", text: "البيسك الداخلي مع العباية والشال الهدية أحلى من الصور." },
+      { name: "دانا - الزرقاء", text: "تعامل راقي وعرض أول مرة لطيف والتوصيل سريع." },
+      { name: "سارة - العقبة", text: "اللون الكحلي ملكي جداً وخياطة الأطراف نظيفة." },
+      { name: "هديل - المفرق", text: "عباية الكريب مريحة وثابتة حتى بعد الغسيل." },
+      { name: "آلاء - جرش", text: "الخمري على الطبيعة أرقى بكثير والتغليف مرتب." },
+      { name: "مريم - مادبا", text: "طلبت للمرة الثانية بنفس المقاس والنتيجة ممتازة." },
+      { name: "نور - السلط", text: "وصلت خلال يومين مثل المكتوب بالضبط." },
+      { name: "بيان - الكرك", text: "قماش المخمل دافئ وناعم بدون أي وبر." },
+      { name: "رؤى - عمّان", text: "أكثر متجر عبايات التزم بالتفاصيل واللون." },
+      { name: "لمى - إربد", text: "البيسك الداخلي مريح جداً وما يشف." },
+      { name: "تسنيم - معان", text: "البني الغامق فخم بشكل غير عادي." },
+      { name: "جنى - عجلون", text: "الشال الهدية متناسق مع العباية تماماً." },
+      { name: "فرح - عمّان", text: "خامة ممتازة مقابل السعر، أنصح فيها." },
+      { name: "هبة - الزرقاء", text: "الطلب من الموقع سهل وسريع على واتساب." },
+      { name: "روان - إربد", text: "اللون الباتينجاني مميز جداً ومختلف." },
+      { name: "سجى - الطفيلة", text: "أنيقة للمناسبات والدوام بنفس الوقت." },
+      { name: "لينا - عمّان", text: "التفاصيل الدقيقة في الأكمام رائعة." },
+      { name: "ملاك - الرمثا", text: "وصلت مرتبة وبأسرع وقت متوقع." },
+      { name: "شهد - عمّان", text: "أكيد رح أعتمد المجموعة لكل عباياتي." }
+    ];
+
     let cart = [];
+    const draftInputs = {};
 
     const prodEl = document.getElementById("products");
-    products.forEach(p => {
-      const hasMultipleColors = p.colors.length > 1;
-      const colorControl = hasMultipleColors
-        ? `
-          <label class="field">اللون / الموديل</label>
-          <select id="color-${p.id}">
-            ${p.colors.map(c => `<option value="${c}">${c}</option>`).join("")}
-          </select>
-        `
-        : `<div class="color-note">اللون المتوفر لهذا الموديل: <strong>${p.colors[0]}</strong></div>`;
 
-      const div = document.createElement("div");
-      div.className = "card";
-      div.innerHTML = `
-        <img class="prod-img" src="${p.img}" alt="${p.name}" onerror="this.style.background='#e9dde1'" />
-        <div class="title-row">
-          <strong>${p.name}</strong>
-          <span class="price">${p.price.toFixed(2)} د.أ</span>
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const colorFilter = document.getElementById("colorFilter").value;
+
+      const filtered = products.filter(p => {
+        const matchesText = !q || p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q) || String(p.id) === q;
+        const matchesColor = colorFilter === "all" || p.colors.includes(colorFilter);
+        return matchesText && matchesColor;
+      });
+
+      document.getElementById("productsCount").textContent = `${filtered.length} بطاقة`;
+
+      prodEl.innerHTML = filtered.map(p => {
+        const draft = draftInputs[p.id] || {};
+        const hasMultipleColors = p.colors.length > 1;
+        const selectedColor = draft.color && p.colors.includes(draft.color) ? draft.color : p.colors[0];
+
+        const colorControl = hasMultipleColors
+          ? `
+            <label class="field">اللون</label>
+            <select onchange="setDraft(${p.id}, 'color', this.value)">
+              ${p.colors.map(c => `<option value="${c}" ${c === selectedColor ? "selected" : ""}>${c}</option>`).join("")}
+            </select>
+          `
+          : `<div class="color-note">اللون المتوفر لهذا الموديل: <strong>${p.colors[0]}</strong></div>`;
+
+        return `
+          <div class="card">
+            <img class="prod-img" loading="lazy" src="${p.img}" alt="${p.name}" onerror="this.style.background='#f2e8e4'" />
+            <div class="title-row">
+              <strong>${p.name}</strong>
+              <span class="price">${p.price.toFixed(2)} د.أ</span>
+            </div>
+            <div class="fabric-badge">القماش: ${p.fabric}</div>
+            <div class="pieces">${p.pieces}</div>
+            <label class="field">الوزن (كغم — يكتبه الزبون)</label>
+            <input type="number" min="40" max="180" placeholder="مثال: 65" value="${draft.weight || ""}" oninput="setDraft(${p.id}, 'weight', this.value)" />
+            ${colorControl}
+            <button onclick="addToCart(${p.id})">أضف إلى السلة</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setDraft(id, field, value) {
+      draftInputs[id] = { ...(draftInputs[id] || {}), [field]: value };
+    }
+
+    const revEl = document.getElementById("reviewsGrid");
+    revEl.innerHTML = reviews.map((r, idx) => `
+      <div class="review-card">
+        <img loading="lazy" src="review${idx + 1}.jpg" alt="صورة زبونة ${idx + 1}" onerror="this.style.background='#f2e8e4'" />
+        <div class="review-body">
+          <div class="stars">★★★★★</div>
+          <strong>${r.name}</strong>
+          <div>${r.text}</div>
         </div>
-        <div class="pieces">${p.pieces}</div>
-        <label class="field">الطول (إنش)</label>
-        <select id="len-${p.id}">
-          ${lengths.map(l => `<option value="${l}" ${l === "56" ? "selected" : ""}>${l} إنش</option>`).join("")}
-        </select>
-        ${colorControl}
-        <button onclick="addToCart(${p.id})">أضف إلى السلة</button>
-      `;
-      prodEl.appendChild(div);
-    });
+      </div>
+    `).join("");
 
     function getTotals() {
       const subTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -439,13 +497,17 @@
 
     function addToCart(id) {
       const p = products.find(x => x.id === id);
-      const length = document.getElementById(`len-${id}`).value;
-      const colorSelect = document.getElementById(`color-${id}`);
-      const color = colorSelect ? colorSelect.value : p.colors[0];
+      const draft = draftInputs[id] || {};
+      const weight = String(draft.weight || "").trim();
+      if (!weight) {
+        alert("يرجى كتابة الوزن بالكغم قبل الإضافة إلى السلة.");
+        return;
+      }
 
-      const existing = cart.find(x => x.id === id && x.length === length && x.color === color);
+      const color = draft.color && p.colors.includes(draft.color) ? draft.color : p.colors[0];
+      const existing = cart.find(x => x.id === id && x.weight === weight && x.color === color);
       if (existing) existing.qty += 1;
-      else cart.push({ ...p, length, color, qty: 1 });
+      else cart.push({ ...p, weight, color, qty: 1 });
 
       document.getElementById("cartBox").classList.add("show");
       document.getElementById("mainLayout").classList.add("has-cart");
@@ -469,7 +531,8 @@
         <div class="item">
           <div>
             <strong>${item.name}</strong> × ${item.qty}<br>
-            <span class="note">طول ${item.length} | لون: ${item.color} | ${item.pieces}</span><br>
+            <span class="note">قماش: ${item.fabric} | وزن: ${item.weight} كغم | لون: ${item.color}</span><br>
+            <span class="note">${item.pieces}</span><br>
             <span class="price" style="font-size:13px;">${(item.price * item.qty).toFixed(2)} د.أ</span>
           </div>
           <button class="btn-del" onclick="removeItem(${i})">حذف</button>
@@ -494,15 +557,15 @@
 
       const { isFirst, finalTotal } = getTotals();
       const itemsHtml = cart.map(item =>
-        `• ${item.name} (طول ${item.length}، ${item.color}) × ${item.qty} = ${(item.price * item.qty).toFixed(2)} د.أ`
+        `• ${item.name} (${item.fabric}، وزن ${item.weight} كغم، لون ${item.color}) × ${item.qty} = ${(item.price * item.qty).toFixed(2)} د.أ`
       ).join("<br>");
 
       box.innerHTML = `
-        <h4>ملخص طلبك قبل الإرسال:</h4>
+        <h4>معاينة الطلب:</h4>
         <div><strong>الاسم:</strong> ${name}</div>
         <div><strong>الموبايل:</strong> ${phone}</div>
         <div><strong>العنوان:</strong> ${area}</div>
-        <hr style="border:0;border-top:1px dashed #d7c7cb;margin:6px 0">
+        <hr style="border:0;border-top:1px dashed #dfd2d6;margin:6px 0">
         <div>${itemsHtml}</div>
         <div style="margin-top:6px;">
           <strong>الإجمالي:</strong> ${finalTotal.toFixed(2)} د.أ
@@ -522,11 +585,11 @@
 
       const { isFirst, finalTotal } = getTotals();
       const lines = cart.map(item =>
-        `• ${item.name} | طول: ${item.length} | لون: ${item.color} | كمية: ${item.qty} | ${(item.price * item.qty).toFixed(2)} د.أ\n  القطع: ${item.pieces}`
+        `• ${item.name} | قماش: ${item.fabric} | وزن: ${item.weight} كغم | لون: ${item.color} | كمية: ${item.qty} | ${(item.price * item.qty).toFixed(2)} د.أ\n  القطع: ${item.pieces}`
       );
 
       const msg = [
-        "طلب جديد من متجر فيلورا (Velora) 🖤",
+        "طلب جديد من MOH AMEN COLLECTIONS 🖤",
         "------------------------",
         ...lines,
         `الإجمالي: ${finalTotal.toFixed(2)} د.أ`,
@@ -541,6 +604,8 @@
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
+
+    renderProducts();
   </script>
 </body>
 </html>
