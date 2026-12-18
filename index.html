@@ -29,6 +29,100 @@
       overflow-x: hidden;
     }
 
+    /* ===== شاشة الهوك السينمائي ===== */
+    #introHook {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      overflow: hidden;
+      background: #f8f1e8;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #introHook.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .hook-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: hookZoom 4.2s ease-out forwards;
+    }
+    @keyframes hookZoom {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.08); }
+    }
+    .hook-petals {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .petal {
+      position: absolute;
+      top: -30px;
+      border-radius: 50% 10% 50% 50%;
+      background: radial-gradient(circle at 35% 35%, #f8dce2, #d48293);
+      opacity: 0.85;
+      animation: petalFall linear infinite;
+    }
+    .petal.gold {
+      background: radial-gradient(circle at 35% 35%, #fce9bd, #c9963a);
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(-30px) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.85; }
+      100% { transform: translateY(108vh) translateX(90px) rotate(360deg); opacity: 0; }
+    }
+    .hook-skip {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 5;
+      width: auto;
+      margin: 0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #4f3812;
+      border: 1px solid rgba(184, 146, 74, 0.55);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .hook-cta {
+      position: relative;
+      z-index: 5;
+      width: auto;
+      max-width: 90%;
+      margin: 0 16px 42px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7c1f35 0%, #4b1221 100%);
+      color: #fff;
+      border: 2px solid #d4af64;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(75, 18, 33, 0.42);
+      animation: pulseCta 1.9s ease-in-out infinite;
+    }
+    @keyframes pulseCta {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ===== تنسيق المتجر ===== */
     .bg-collage {
       position: fixed;
       inset: 0;
@@ -93,14 +187,18 @@
       margin: 0;
       background: rgba(255,255,255,0.95);
     }
-    .count-badge {
-      background: var(--gold-soft);
-      border: 1px solid rgba(184,146,74,0.55);
-      color: #4f3812;
-      padding: 8px 14px;
+    .count-badge { display: none; }
+    .btn-reviews {
+      width: auto;
+      margin: 0;
+      padding: 10px 18px;
       border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid rgba(184,146,74,0.45);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .container {
@@ -165,7 +263,6 @@
       line-height: 1.5;
       border-right: 3px solid var(--gold);
     }
-    .color-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
     label.field { display: block; font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 600; }
 
     select, input, button {
@@ -199,6 +296,14 @@
       font-size: 13px;
       line-height: 1.5;
     }
+    .item-thumb {
+      width: 56px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--soft);
+      flex-shrink: 0;
+    }
     .btn-del {
       width: auto;
       padding: 6px 10px;
@@ -228,6 +333,18 @@
       font-weight: 700;
     }
     .promo-tag.show { display: block; }
+
+    .policy-box {
+      background: #fdf6f0;
+      border: 1px solid rgba(184,146,74,0.65);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.6;
+    }
 
     .total {
       font-size: 18px;
@@ -295,6 +412,15 @@
   </style>
 </head>
 <body>
+
+  <!-- ===== شاشة الهوك السينمائي ===== -->
+  <div id="introHook">
+    <img class="hook-img" src="intro.jpg" alt="MOH AMEN COLLECTIONS" />
+    <div class="hook-petals" id="petalsContainer"></div>
+    <button type="button" class="hook-skip" onclick="closeIntroHook()">تخطي &rsaquo;</button>
+    <button type="button" class="hook-cta" onclick="closeIntroHook(true)">اطلب الآن واحصل على خصم الطلب لأول مرة</button>
+  </div>
+
   <div class="bg-collage" aria-hidden="true">
     <img src="abaya1.jpg" alt="" onerror="this.style.display='none'" />
     <img src="abaya2.jpg" alt="" onerror="this.style.display='none'" />
@@ -320,7 +446,10 @@
         <option value="باتينجاني">باتينجاني</option>
       </select>
     </div>
-    <div class="count-badge" id="productsCount">150 بطاقة</div>
+    <button class="btn-reviews" onclick="document.getElementById('reviewsSection').scrollIntoView({behavior:'smooth'})">
+      آراء الزبائن (20) ★
+    </button>
+    <div class="count-badge" id="productsCount"></div>
   </div>
 
   <main class="container" id="mainLayout">
@@ -336,6 +465,10 @@
           هذا أول طلب لي (عرض خاص لأول مرة)
         </label>
         <div class="promo-tag" id="promoTag">✓ عرض أول طلب (يُؤكد على واتساب)</div>
+      </div>
+
+      <div class="policy-box">
+        ✓ في خدمة معاينة وقياس، وفي حال الرفض يتم دفع أجور 3 دنانير للمندوب.
       </div>
 
       <div class="total"><span>الإجمالي</span><span id="totalPrice">0.00 د.أ</span></div>
@@ -362,29 +495,61 @@
   </section>
 
   <script>
+    // ===== تشغيل وإغلاق شاشة الهوك السينمائي =====
+    (function initIntroHook() {
+      const hook = document.getElementById("introHook");
+      if (!hook) return;
+      if (sessionStorage.getItem("mohAmenHookSeen")) {
+        hook.style.display = "none";
+        return;
+      }
+
+      const petals = document.getElementById("petalsContainer");
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement("div");
+        p.className = "petal" + (Math.random() > 0.5 ? " gold" : "");
+        const size = Math.random() * 10 + 6;
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        p.style.animationDelay = (Math.random() * 2.5) + "s";
+        petals.appendChild(p);
+      }
+
+      window.closeIntroHook = function (activateFirstOrder) {
+        sessionStorage.setItem("mohAmenHookSeen", "1");
+        if (activateFirstOrder) {
+          const chk = document.getElementById("firstOrderDiscount");
+          if (chk) chk.checked = true;
+        }
+        hook.classList.add("hidden");
+        setTimeout(() => { hook.style.display = "none"; }, 680);
+      };
+    })();
+
+    // ===== بيانات المتجر والـ 50 بطاقة =====
     const WHATSAPP_NUMBER = "962775197289";
+    const SITE_BASE_URL = "https://omariremas4-svg.github.io/velora-boutique/";
     const FIRST_ORDER_BADGE = "عرض أول طلب (يُؤكد على واتساب)";
     const DELIVERY_TEXT = "التوصيل خلال يومين عمل";
-    const TOTAL_PRODUCTS = 150;
+    const INSPECTION_POLICY = "في خدمة معاينة وقياس، وفي حال الرفض يتم دفع أجور 3 دنانير للمندوب.";
+    const TOTAL_PRODUCTS = 50;
 
     const fabrics = ["كريب ملكي", "مخمل", "باربي", "شامواه", "دانتيل"];
     const colorPresets = [
-      ["أسود", "كحلي", "بني", "خمري"],
-      ["أسود"],
+      ["أسود", "كحلي", "بني", "خمري", "باتينجاني"],
       ["أسود", "باتينجاني"],
-      ["خمري"],
-      ["أسود", "كحلي"],
-      ["أسود", "بني"],
-      ["بني", "خمري"],
-      ["أسود", "كحلي", "بني", "خمري", "باتينجاني"]
+      ["كحلي", "باتينجاني"],
+      ["خمري", "باتينجاني"],
+      ["بني", "باتينجاني"]
     ];
 
-    // يمكنكِ تخصيص أي بطاقة هنا حسب الرقم (1 إلى 150)
     const customProducts = {
-      1: { name: "عباية كريب ملكي", price: 38.00, fabric: "كريب ملكي", colors: ["أسود", "كحلي", "بني", "خمري"] },
-      2: { name: "عباية كلوش تطريز ناعم", price: 45.00, fabric: "كريب ملكي", colors: ["أسود"] },
+      1: { name: "عباية كريب ملكي", price: 38.00, fabric: "كريب ملكي", colors: ["أسود", "كحلي", "بني", "خمري", "باتينجاني"] },
+      2: { name: "عباية كلوش تطريز ناعم", price: 45.00, fabric: "كريب ملكي", colors: ["أسود", "باتينجاني"] },
       3: { name: "عباية بشت يومية", price: 32.00, fabric: "باربي", colors: ["أسود", "باتينجاني"] },
-      4: { name: "عباية نواعم مخمل", price: 42.00, fabric: "مخمل", colors: ["خمري"] }
+      4: { name: "عباية نواعم مخمل", price: 42.00, fabric: "مخمل", colors: ["خمري", "باتينجاني"] }
     };
 
     const products = Array.from({ length: TOTAL_PRODUCTS }, (_, i) => {
@@ -412,200 +577,4 @@
       { name: "نور - السلط", text: "وصلت خلال يومين مثل المكتوب بالضبط." },
       { name: "بيان - الكرك", text: "قماش المخمل دافئ وناعم بدون أي وبر." },
       { name: "رؤى - عمّان", text: "أكثر متجر عبايات التزم بالتفاصيل واللون." },
-      { name: "لمى - إربد", text: "البيسك الداخلي مريح جداً وما يشف." },
-      { name: "تسنيم - معان", text: "البني الغامق فخم بشكل غير عادي." },
-      { name: "جنى - عجلون", text: "الشال الهدية متناسق مع العباية تماماً." },
-      { name: "فرح - عمّان", text: "خامة ممتازة مقابل السعر، أنصح فيها." },
-      { name: "هبة - الزرقاء", text: "الطلب من الموقع سهل وسريع على واتساب." },
-      { name: "روان - إربد", text: "اللون الباتينجاني مميز جداً ومختلف." },
-      { name: "سجى - الطفيلة", text: "أنيقة للمناسبات والدوام بنفس الوقت." },
-      { name: "لينا - عمّان", text: "التفاصيل الدقيقة في الأكمام رائعة." },
-      { name: "ملاك - الرمثا", text: "وصلت مرتبة وبأسرع وقت متوقع." },
-      { name: "شهد - عمّان", text: "أكيد رح أعتمد المجموعة لكل عباياتي." }
-    ];
-
-    let cart = [];
-    const draftInputs = {};
-
-    const prodEl = document.getElementById("products");
-
-    function renderProducts() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const colorFilter = document.getElementById("colorFilter").value;
-
-      const filtered = products.filter(p => {
-        const matchesText = !q || p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q) || String(p.id) === q;
-        const matchesColor = colorFilter === "all" || p.colors.includes(colorFilter);
-        return matchesText && matchesColor;
-      });
-
-      document.getElementById("productsCount").textContent = `${filtered.length} بطاقة`;
-
-      prodEl.innerHTML = filtered.map(p => {
-        const draft = draftInputs[p.id] || {};
-        const hasMultipleColors = p.colors.length > 1;
-        const selectedColor = draft.color && p.colors.includes(draft.color) ? draft.color : p.colors[0];
-
-        const colorControl = hasMultipleColors
-          ? `
-            <label class="field">اللون</label>
-            <select onchange="setDraft(${p.id}, 'color', this.value)">
-              ${p.colors.map(c => `<option value="${c}" ${c === selectedColor ? "selected" : ""}>${c}</option>`).join("")}
-            </select>
-          `
-          : `<div class="color-note">اللون المتوفر لهذا الموديل: <strong>${p.colors[0]}</strong></div>`;
-
-        return `
-          <div class="card">
-            <img class="prod-img" loading="lazy" src="${p.img}" alt="${p.name}" onerror="this.style.background='#f2e8e4'" />
-            <div class="title-row">
-              <strong>${p.name}</strong>
-              <span class="price">${p.price.toFixed(2)} د.أ</span>
-            </div>
-            <div class="fabric-badge">القماش: ${p.fabric}</div>
-            <div class="pieces">${p.pieces}</div>
-            <label class="field">الوزن (كغم — يكتبه الزبون)</label>
-            <input type="number" min="40" max="180" placeholder="مثال: 65" value="${draft.weight || ""}" oninput="setDraft(${p.id}, 'weight', this.value)" />
-            ${colorControl}
-            <button onclick="addToCart(${p.id})">أضف إلى السلة</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function setDraft(id, field, value) {
-      draftInputs[id] = { ...(draftInputs[id] || {}), [field]: value };
-    }
-
-    const revEl = document.getElementById("reviewsGrid");
-    revEl.innerHTML = reviews.map((r, idx) => `
-      <div class="review-card">
-        <img loading="lazy" src="review${idx + 1}.jpg" alt="صورة زبونة ${idx + 1}" onerror="this.style.background='#f2e8e4'" />
-        <div class="review-body">
-          <div class="stars">★★★★★</div>
-          <strong>${r.name}</strong>
-          <div>${r.text}</div>
-        </div>
-      </div>
-    `).join("");
-
-    function getTotals() {
-      const subTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const isFirst = document.getElementById("firstOrderDiscount").checked;
-      return { subTotal, isFirst, discount: 0, finalTotal: subTotal };
-    }
-
-    function addToCart(id) {
-      const p = products.find(x => x.id === id);
-      const draft = draftInputs[id] || {};
-      const weight = String(draft.weight || "").trim();
-      if (!weight) {
-        alert("يرجى كتابة الوزن بالكغم قبل الإضافة إلى السلة.");
-        return;
-      }
-
-      const color = draft.color && p.colors.includes(draft.color) ? draft.color : p.colors[0];
-      const existing = cart.find(x => x.id === id && x.weight === weight && x.color === color);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...p, weight, color, qty: 1 });
-
-      document.getElementById("cartBox").classList.add("show");
-      document.getElementById("mainLayout").classList.add("has-cart");
-      renderCart();
-      updateSummaryBox();
-    }
-
-    function removeItem(i) {
-      cart.splice(i, 1);
-      if (!cart.length) {
-        document.getElementById("cartBox").classList.remove("show");
-        document.getElementById("mainLayout").classList.remove("has-cart");
-      }
-      renderCart();
-      updateSummaryBox();
-    }
-
-    function renderCart() {
-      const box = document.getElementById("cartItems");
-      box.innerHTML = cart.map((item, i) => `
-        <div class="item">
-          <div>
-            <strong>${item.name}</strong> × ${item.qty}<br>
-            <span class="note">قماش: ${item.fabric} | وزن: ${item.weight} كغم | لون: ${item.color}</span><br>
-            <span class="note">${item.pieces}</span><br>
-            <span class="price" style="font-size:13px;">${(item.price * item.qty).toFixed(2)} د.أ</span>
-          </div>
-          <button class="btn-del" onclick="removeItem(${i})">حذف</button>
-        </div>
-      `).join("");
-
-      const { isFirst, finalTotal } = getTotals();
-      document.getElementById("promoTag").classList.toggle("show", isFirst);
-      document.getElementById("totalPrice").textContent = `${finalTotal.toFixed(2)} د.أ`;
-    }
-
-    function updateSummaryBox() {
-      const box = document.getElementById("summaryBox");
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const area = document.getElementById("custArea").value.trim();
-
-      if (!cart.length || !name || !phone || !area) {
-        box.classList.remove("show");
-        return;
-      }
-
-      const { isFirst, finalTotal } = getTotals();
-      const itemsHtml = cart.map(item =>
-        `• ${item.name} (${item.fabric}، وزن ${item.weight} كغم، لون ${item.color}) × ${item.qty} = ${(item.price * item.qty).toFixed(2)} د.أ`
-      ).join("<br>");
-
-      box.innerHTML = `
-        <h4>معاينة الطلب:</h4>
-        <div><strong>الاسم:</strong> ${name}</div>
-        <div><strong>الموبايل:</strong> ${phone}</div>
-        <div><strong>العنوان:</strong> ${area}</div>
-        <hr style="border:0;border-top:1px dashed #dfd2d6;margin:6px 0">
-        <div>${itemsHtml}</div>
-        <div style="margin-top:6px;">
-          <strong>الإجمالي:</strong> ${finalTotal.toFixed(2)} د.أ
-          ${isFirst ? `<br><span style="color:#6d2238;font-weight:700;">${FIRST_ORDER_BADGE}</span>` : ""}
-        </div>
-        <div class="delivery-badge">✓ ${DELIVERY_TEXT}</div>
-      `;
-      box.classList.add("show");
-    }
-
-    function sendWhatsApp() {
-      if (!cart.length) return alert("أضيفي عباية واحدة على الأقل إلى السلة.");
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const area = document.getElementById("custArea").value.trim();
-      if (!name || !phone || !area) return alert("يرجى تعبئة الاسم ورقم الموبايل والعنوان.");
-
-      const { isFirst, finalTotal } = getTotals();
-      const lines = cart.map(item =>
-        `• ${item.name} | قماش: ${item.fabric} | وزن: ${item.weight} كغم | لون: ${item.color} | كمية: ${item.qty} | ${(item.price * item.qty).toFixed(2)} د.أ\n  القطع: ${item.pieces}`
-      );
-
-      const msg = [
-        "طلب جديد من MOH AMEN COLLECTIONS 🖤",
-        "------------------------",
-        ...lines,
-        `الإجمالي: ${finalTotal.toFixed(2)} د.أ`,
-        isFirst ? `نوع الطلب: ${FIRST_ORDER_BADGE}` : "نوع الطلب: طلب عادي",
-        `موعد التوصيل: ${DELIVERY_TEXT}`,
-        "(رسوم التوصيل تُحدد عند التأكيد)",
-        "------------------------",
-        `الاسم: ${name}`,
-        `الموبايل: ${phone}`,
-        `العنوان: ${area}`
-      ].join("\n");
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    renderProducts();
-  </script>
-</body>
-</html>
+      { name: "لمى - إربد", text: "البيسك
