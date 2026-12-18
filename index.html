@@ -1,133 +1,562 @@
-<style>
-  #introHook {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    overflow: hidden;
-    background: radial-gradient(circle at center, #fffaf6 0%, #f2e4de 55%, #e3cec7 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    pointer-events: none;
-    transition: opacity 0.7s ease, visibility 0.7s ease;
-  }
-  #introHook.hidden {
-    opacity: 0;
-    visibility: hidden;
-  }
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOH AMEN COLLECTIONS | مجموعة محمد أمين للعبايات العربيه الفاخره</title>
+  <style>
+    :root {
+      --bg-light: #fcf9f6;
+      --bg-soft: #f2e8e4;
+      --gold: #b8924a;
+      --gold-soft: #efe3ca;
+      --card: rgba(255, 255, 255, 0.95);
+      --ink: #24191e;
+      --muted: #6f5e65;
+      --soft: #f6efec;
+      --accent: #6d2238;
+      --ok: #1b7a43;
+    }
 
-  .hook-text-wrap {
-    position: relative;
-    z-index: 5;
-    animation: textPopBurst 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .hook-brand-en {
-    margin: 0;
-    font-size: clamp(28px, 6vw, 48px);
-    font-weight: 900;
-    letter-spacing: 4px;
-    color: #6d2238;
-    direction: ltr;
-    text-shadow: 0 8px 24px rgba(109, 34, 56, 0.18);
-  }
-  .hook-brand-ar {
-    margin-top: 12px;
-    font-size: clamp(16px, 3.5vw, 24px);
-    font-weight: 800;
-    color: #24191e;
-  }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 
-  @keyframes textPopBurst {
-    0%   { opacity: 0; transform: scale(0.75); filter: blur(6px); }
-    25%  { opacity: 1; transform: scale(1.06); filter: blur(0); }
-    70%  { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(1.18); filter: blur(4px); }
-  }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(160deg, var(--bg-light) 0%, var(--bg-soft) 55%, #ebe0dc 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-  .rose-burst {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 4;
-    border-radius: 50% 10% 50% 50%;
-    background: radial-gradient(circle at 30% 30%, #ffdde4, #c95f7a);
-    opacity: 0;
-    pointer-events: none;
-    animation: explodeOut var(--dur) cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards;
-  }
-  .rose-burst.gold {
-    background: radial-gradient(circle at 30% 30%, #fff0c2, #c9963a);
-  }
-  .rose-burst.deep {
-    background: radial-gradient(circle at 30% 30%, #e7a0b0, #6d2238);
-  }
-
-  @keyframes explodeOut {
-    0% {
+    /* ===== شاشة انفجار الورود التلقائية (بدون أزرار وبدون صور) ===== */
+    #introHook {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #fffaf6 0%, #f2e4de 55%, #e3cec7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      pointer-events: none;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #introHook.hidden {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+      visibility: hidden;
     }
-    15% {
-      opacity: 0.95;
+    .hook-text-wrap {
+      position: relative;
+      z-index: 5;
+      animation: textPopBurst 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    100% {
+    .hook-brand-en {
+      margin: 0;
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #6d2238;
+      direction: ltr;
+      text-shadow: 0 8px 24px rgba(109, 34, 56, 0.18);
+    }
+    .hook-brand-ar {
+      margin-top: 12px;
+      font-size: clamp(16px, 3.5vw, 24px);
+      font-weight: 800;
+      color: #24191e;
+    }
+    @keyframes textPopBurst {
+      0%   { opacity: 0; transform: scale(0.78); filter: blur(5px); }
+      25%  { opacity: 1; transform: scale(1.06); filter: blur(0); }
+      72%  { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.18); filter: blur(4px); }
+    }
+    .rose-burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 4;
+      border-radius: 50% 10% 50% 50%;
+      background: radial-gradient(circle at 30% 30%, #ffdde4, #c95f7a);
       opacity: 0;
-      transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+      pointer-events: none;
+      animation: explodeOut var(--dur) cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards;
     }
-  }
-</style>
+    .rose-burst.gold {
+      background: radial-gradient(circle at 30% 30%, #fff0c2, #c9963a);
+    }
+    .rose-burst.deep {
+      background: radial-gradient(circle at 30% 30%, #e7a0b0, #6d2238);
+    }
+    @keyframes explodeOut {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
+      15% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot)); }
+    }
 
-<div id="introHook" aria-hidden="true">
-  <div id="burstLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
-  <div class="hook-text-wrap">
-    <h1 class="hook-brand-en">MOH AMEN COLLECTIONS</h1>
-    <div class="hook-brand-ar">مجموعة محمد أمين للعبايات العربيه الفاخره</div>
+    /* ===== تنسيق المتجر ===== */
+    .bg-collage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      opacity: 0.09;
+      filter: blur(2px) saturate(0.55) brightness(1.15);
+      pointer-events: none;
+    }
+    .bg-collage img { width: 100%; height: 100%; object-fit: cover; }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at top center, rgba(184,146,74,0.14), transparent 58%),
+                  linear-gradient(180deg, rgba(252,249,246,0.75) 0%, rgba(242,232,228,0.88) 100%);
+      pointer-events: none;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 44px 18px 34px;
+      border-bottom: 1px solid rgba(184, 146, 74, 0.4);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 3.5px;
+      color: var(--accent);
+      direction: ltr;
+    }
+    header .tagline {
+      margin-top: 10px;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar input, .toolbar select {
+      width: auto;
+      min-width: 200px;
+      margin: 0;
+      background: rgba(255,255,255,0.95);
+    }
+    .count-badge { display: none; }
+    .btn-reviews {
+      width: auto;
+      margin: 0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid rgba(184,146,74,0.45);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 22px;
+      grid-template-columns: 1fr;
+    }
+    .container.has-cart { grid-template-columns: 1.55fr 1fr; }
+    @media (max-width: 860px) {
+      .container, .container.has-cart { grid-template-columns: 1fr; }
+      header h1 { font-size: 26px; letter-spacing: 2px; }
+      header .tagline { font-size: 16px; }
+      .toolbar input, .toolbar select { width: 100%; }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card, .cart, .reviews-section {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(184, 146, 74, 0.35);
+      box-shadow: 0 10px 28px rgba(109, 34, 56, 0.08);
+    }
+
+    .prod-img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 13px;
+      background: var(--soft);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .price { color: var(--accent); font-weight: 800; font-size: 16px; white-space: nowrap; }
+    .fabric-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: #4f3812;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pieces {
+      background: var(--soft);
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin: 8px 0;
+      line-height: 1.5;
+      border-right: 3px solid var(--gold);
+    }
+    label.field { display: block; font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+
+    select, input, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #dfd2d6;
+      margin-top: 5px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    button {
+      background: linear-gradient(135deg, var(--accent) 0%, #4b1425 100%);
+      color: #fff;
+      border: 1px solid rgba(184,146,74,0.45);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .cart { display: none; align-self: start; position: sticky; top: 16px; }
+    .cart.show { display: block; }
+    .cart h3, .reviews-section h2 { margin-top: 0; color: var(--accent); }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e3d6da;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .item-thumb {
+      width: 56px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--soft);
+      flex-shrink: 0;
+    }
+    .btn-del {
+      width: auto;
+      padding: 6px 10px;
+      background: #f2e8eb;
+      color: #4a2d35;
+      border: 0;
+      align-self: center;
+      margin-top: 0;
+      font-size: 12px;
+    }
+
+    .promo-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(184,146,74,0.55);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .promo-box label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; }
+    .promo-box input[type="checkbox"] { width: auto; margin: 0; }
+    .promo-tag {
+      display: none;
+      margin-top: 6px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .promo-tag.show { display: block; }
+
+    .policy-box {
+      background: #fdf6f0;
+      border: 1px solid rgba(184,146,74,0.65);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .total {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #e6d8dc;
+      padding-top: 10px;
+      color: var(--accent);
+    }
+    .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    .summary-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fdfaf5;
+      border: 1px solid var(--gold);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .summary-box.show { display: block; }
+    .summary-box h4 { margin: 0 0 6px; color: var(--accent); }
+    .delivery-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: #e9f6ee;
+      color: var(--ok);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .reviews-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto 54px;
+      padding: 0 16px;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .review-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e6d8dc;
+    }
+    .review-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      background: var(--soft);
+      display: block;
+    }
+    .review-body { padding: 11px; font-size: 12.5px; line-height: 1.5; }
+    .stars { color: #c99222; font-size: 13px; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== شاشة انفجار الورود التلقائية ===== -->
+  <div id="introHook" aria-hidden="true">
+    <div id="burstLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
+    <div class="hook-text-wrap">
+      <h1 class="hook-brand-en">MOH AMEN COLLECTIONS</h1>
+      <div class="hook-brand-ar">مجموعة محمد أمين للعبايات العربيه الفاخره</div>
+    </div>
   </div>
-</div>
 
-<script>
-  (function initBurstIntro() {
-    const hook = document.getElementById("introHook");
-    const layer = document.getElementById("burstLayer");
-    if (!hook || !layer) return;
+  <div class="bg-collage" aria-hidden="true">
+    <img src="abaya1.jpg" alt="" onerror="this.style.display='none'" />
+    <img src="abaya2.jpg" alt="" onerror="this.style.display='none'" />
+    <img src="abaya3.jpg" alt="" onerror="this.style.display='none'" />
+    <img src="abaya4.jpg" alt="" onerror="this.style.display='none'" />
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
 
-    if (sessionStorage.getItem("mohAmenHookSeen")) {
-      hook.style.display = "none";
-      return;
-    }
+  <header>
+    <h1>MOH AMEN COLLECTIONS</h1>
+    <div class="tagline">مجموعة محمد أمين للعبايات العربيه الفاخره</div>
+  </header>
 
-    const totalPetals = 55;
-    for (let i = 0; i < totalPetals; i++) {
-      const p = document.createElement("div");
-      const r = Math.random();
-      p.className = "rose-burst" + (r > 0.66 ? " gold" : r > 0.33 ? " deep" : "");
+  <div class="toolbar">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;">
+      <input id="searchInput" type="search" placeholder="ابحثي عن موديل أو قماش..." oninput="renderProducts()" />
+      <select id="colorFilter" onchange="renderProducts()">
+        <option value="all">كل الألوان</option>
+        <option value="أسود">أسود</option>
+        <option value="كحلي">كحلي</option>
+        <option value="بني">بني</option>
+        <option value="خمري">خمري</option>
+        <option value="باتينجاني">باتينجاني</option>
+      </select>
+    </div>
+    <button class="btn-reviews" onclick="document.getElementById('reviewsSection').scrollIntoView({behavior:'smooth'})">
+      آراء الزبائن (20) ★
+    </button>
+    <div class="count-badge" id="productsCount"></div>
+  </div>
 
-      const size = Math.random() * 18 + 10;
-      const angle = (Math.PI * 2 * i) / totalPetals + (Math.random() * 0.4 - 0.2);
-      const distance = 120 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.48;
-      const tx = Math.cos(angle) * distance;
-      const ty = Math.sin(angle) * distance;
-      const rot = (Math.random() * 720 - 360) + "deg";
-      const dur = (1.6 + Math.random() * 1.1).toFixed(2) + "s";
-      const delay = (0.15 + Math.random() * 0.35).toFixed(2) + "s";
+  <main class="container" id="mainLayout">
+    <section class="grid" id="products"></section>
 
-      p.style.width = size + "px";
-      p.style.height = size + "px";
-      p.style.setProperty("--tx", tx + "px");
-      p.style.setProperty("--ty", ty + "px");
-      p.style.setProperty("--rot", rot);
-      p.style.setProperty("--dur", dur);
-      p.style.setProperty("--delay", delay);
+    <aside class="cart" id="cartBox">
+      <h3>سلة المشتريات</h3>
+      <div id="cartItems"></div>
 
-      layer.appendChild(p);
-    }
+      <div class="promo-box">
+        <label>
+          <input type="checkbox" id="firstOrderDiscount" onchange="renderCart(); updateSummaryBox();" />
+          هذا أول طلب لي (عرض خاص لأول مرة)
+        </label>
+        <div class="promo-tag" id="promoTag">✓ عرض أول طلب (يُؤكد على واتساب)</div>
+      </div>
 
-    setTimeout(() => {
-      sessionStorage.setItem("mohAmenHookSeen", "1");
-      hook.classList.add("hidden");
-      setTimeout(() => { hook.style.display = "none"; }, 750);
-    }, 2500);
-  })();
-</script>
+      <div class="policy-box">
+        ✓ في خدمة معاينة وقياس، وفي حال الرفض يتم دفع أجور 3 دنانير للمندوب.
+      </div>
+
+      <div class="total"><span>الإجمالي</span><span id="totalPrice">0.00 د.أ</span></div>
+      <div class="note">التوصيل خلال يومين عمل (الرسوم تُحدد عند التأكيد على واتساب).</div>
+
+      <hr style="border:0;border-top:1px solid #eadce0;margin:14px 0" />
+      <h4 style="margin:0 0 6px;color:var(--accent);">بيانات الطلب</h4>
+      <input id="custName" placeholder="الاسم الكامل *" oninput="updateSummaryBox()" required />
+      <input id="custPhone" placeholder="رقم الموبايل (مثال: 079xxxxxxx) *" oninput="updateSummaryBox()" required />
+      <input id="custArea" placeholder="المدينة / المنطقة والعنوان *" oninput="updateSummaryBox()" required />
+
+      <div class="summary-box" id="summaryBox"></div>
+
+      <button onclick="sendWhatsApp()">إرسال الطلب عبر واتساب</button>
+    </aside>
+  </main>
+
+  <section class="reviews-wrap" id="reviewsSection">
+    <div class="reviews-section">
+      <h2>آراء الزبائن وصور من الواقع ★</h2>
+      <div class="note">ارفعي صور الزبائن بأسماء review1.jpg إلى review20.jpg لتظهر في البطاقات مباشرة.</div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <script>
+    (function initBurstIntro() {
+      const hook = document.getElementById("introHook");
+      const layer = document.getElementById("burstLayer");
+      if (!hook || !layer) return;
+
+      const totalPetals = 55;
+      for (let i = 0; i < totalPetals; i++) {
+        const p = document.createElement("div");
+        const r = Math.random();
+        p.className = "rose-burst" + (r > 0.66 ? " gold" : r > 0.33 ? " deep" : "");
+
+        const size = Math.random() * 18 + 10;
+        const angle = (Math.PI * 2 * i) / totalPetals + (Math.random() * 0.4 - 0.2);
+        const distance = 120 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.48;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        const rot = (Math.random() * 720 - 360) + "deg";
+        const dur = (1.5 + Math.random() * 0.9).toFixed(2) + "s";
+        const delay = (0.12 + Math.random() * 0.3).toFixed(2) + "s";
+
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+        p.style.setProperty("--tx", tx + "px");
+        p.style.setProperty("--ty", ty + "px");
+        p.style.setProperty("--rot", rot);
+        p.style.setProperty("--dur", dur);
+        p.style.setProperty("--delay", delay);
+
+        layer.appendChild(p);
+      }
+
+      setTimeout(() => {
+        hook.classList.add("hidden");
+        setTimeout(() => { hook.style.display = "none"; }, 700);
+      }, 2200);
+    })();
+
+    const WHATSAPP_NUMBER = "962775197289";
+    const SITE_BASE_URL = "https://omariremas4-svg.github.io/velora-boutique/";
+    const FIRST_ORDER_BADGE = "عرض أول طلب (يُؤكد على واتساب)";
+    const DELIVERY_TEXT = "التوصيل خلال يومين عمل";
+    const INSPECTION_POLICY = "في خدمة معاينة وقياس، وفي حال الرفض يتم دفع أجور 3 دنانير للمندوب.";
+    const TOTAL_PRODUCTS = 50;
+
+    const fabrics = ["كريب ملكي", "مخمل", "باربي", "شامواه", "دانتيل"];
+    const colorPresets = [
+      ["أسود", "كحلي", "بني", "خمري", "باتينجاني"],
+      ["أسود", "باتينجاني"],
+      ["كحلي", "باتينجاني"],
+      ["خمري", "باتينجاني"],
+      ["بني", "باتينجاني"]
+    ];
+
+    const customProducts = {
+      1: { name: "عباية كريب ملكي", price: 38.00, fabric: "كريب ملكي", colors: ["أسود", "كحلي", "بني", "خمري", "باتينجاني"] },
+      2: { name: "عباية كلوش تطريز ناعم", price: 45.00, fabric: "كريب ملكي", colors: ["أسود", "باتينجاني"] },
+      3: { name: "عباية بشت يومية", price: 32.00, fabric: "باربي", colors: ["أسود", "باتينجاني"] },
+      4: { name: "عباية نواعم مخمل", price: 42.00, fabric: "مخمل", colors: ["خمري", "باتينجاني"] }
+    };
+
+    const products = Array.from({ length: TOTAL_PRODUCTS }, (_, i) => {
+      const id = i + 1;
+      const custom = customProducts[id] || {};
+      return {
+        id,
+        name: custom.name || `عباية موديل ${id}`,
+        price: custom.price || (34 + (id % 15)),
+        fabric: custom.fabric || fabrics[i % fabrics.length],
+        img: custom.img || `abaya${id}.jpg`,
+        pieces: "3 قطع: عباية خارجية + بيسك داخلي + شال هدية",
+        colors: custom.colors || colorPresets[i % colorPresets.length]
+      };
+    });
+
+    const reviews = [
+      { name: "أم ليث - إربد", text: "القماش فخم ومرتب على اللبس والوزن طلع مضبوط جداً." },
+      { name: "رنيم - عمّان", text: "البيسك الداخلي مع العباية والشال الهدية أحلى من الصور." },
+      { name: "دانا - الزرقاء", text: "تعامل راقي وعرض أول مرة لطيف والتوصيل سريع." },
+      { name: "سارة - العقبة", text: "اللون الكحلي ملكي جداً وخياطة الأطراف نظيفة." },
+      { name: "هديل - المفرق", text: "عباية الكريب مريحة وثابتة حتى بعد الغسيل." },
+      { name: "آلاء - جرش", text: "الخمري على الطبيعة أرقى بكثير والتغليف مرتب." },
+      { name: "مريم - مادبا", text: "طلبت للمرة الثانية بنفس المقاس والنتيجة ممتازة." },
+      { name: "نور - السلط", text: "وصلت خلال يومين مثل المكتوب بالضبط." },
+      { name: "بيان - الكرك", text: "قماش المخمل دافئ وناعم بدون أي وبر." },
+      { name: "رؤى - عمّان", text: "أكثر متجر عبايات التزم بالتفاصيل واللون." },
+      { name: "لمى - إربد", text: "البيسك الداخلي مريح جداً وما يشف." },
+      { name: "تسنيم - معان", text: "البني الغامق فخم بشكل غير عادي." },
+      { name: "جنى - عجلون", text: "الشال الهدية متناسق مع
+        
